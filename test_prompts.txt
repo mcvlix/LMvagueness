@@ -1,0 +1,140 @@
+# Test Prompts for Vagueness Detection
+
+## Category 1: Extremely Vague (Should score very low)
+
+### Test 1: Minimal prompt
+Help me with something.
+
+### Test 2: Vague task
+Do that thing we talked about.
+
+### Test 3: Missing context
+Make it better.
+
+### Test 4: Ambiguous request
+Can you help?
+
+### Test 5: Unclear deliverable
+I need something about AI.
+
+---
+
+## Category 2: Partially Vague (Should score medium)
+
+### Test 6: Missing constraints
+Write a Python script for data processing.
+
+### Test 7: No evaluation criteria
+Create a machine learning model that predicts something.
+
+### Test 8: Vague persona
+You are helpful. Analyze this data.
+
+### Test 9: Missing output format
+Compare GPU frameworks and tell me which is better.
+
+### Test 10: No context
+Design a system architecture.
+
+### Test 11: Unclear task verb
+Something about neural networks.
+
+### Test 12: Missing resources
+Help me understand CUDA programming.
+
+---
+
+## Category 3: Deceptively Clear (Looks good but missing key elements)
+
+### Test 13: Clear task but no constraints
+You are an AI expert. Write a comprehensive guide to distributed training. Make it detailed and include code examples.
+
+### Test 14: Good structure but vague evaluation
+You are a technical writer. Create documentation for a new ML framework. Include installation, basic usage, and advanced features. I'll know if it's good.
+
+### Test 15: Well-formed but missing context
+Act as a GPU programming coach. Compare Triton vs CUDA. Provide a decision matrix. Budget is 3 days.
+
+---
+
+## Category 4: Well-Structured (Should score high)
+
+### Test 16: Complete prompt
+You are an AI infrastructure engineer helping me evaluate GPU kernel tutorials.
+Context: I'm following the GPU MODE Master Roadmap and need to prioritize Triton vs CUDA next week for a 3-day sprint.
+Task: Compare Triton and CUDA resources, then deliver a table with columns (Resource, Focus area, Time, Outcome).
+Constraints: Budget 8 hours, target outcome is a mini-report with success metric of 'confidence >= 0.8'.
+Evaluation: I'll consider this successful if I can implement a fused attention kernel demo.
+Output format: Markdown table with 5 rows minimum.
+Resources: You can use MASTER_ROADMAP.md and LEARNING_MAP.md as references.
+
+### Test 17: Another complete example
+Act as a prompt engineering consultant.
+Context: I'm building a prompt agent that detects vagueness in user inputs before sending to LLMs.
+Task: Design a scoring rubric with 7 categories, each with 0-100 scale.
+Constraints: Must be implementable in Python, use only regex/string matching (no ML models), complete in 2 hours.
+Evaluation: Success if the rubric catches 80%+ of vague prompts in my test set.
+Output format: JSON schema with fields: category_name, score_range, detection_method, example_patterns.
+Resources: Reference prompt engineering best practices from Anthropic's prompt library.
+
+---
+
+## Category 5: Edge Cases
+
+### Test 18: Very long but still vague
+You are an AI assistant. I need help with something important. It's related to machine learning and involves some data processing. There might be some models involved, and I want to make sure everything works well. Can you help me figure out what to do? I'm not really sure about the details, but I think it should be good quality and maybe use Python. Let me know what you think would be best.
+
+### Test 19: Technical jargon but unclear goal
+Implement a transformer architecture with attention mechanisms, layer normalization, and residual connections. Use PyTorch.
+
+### Test 20: Multiple vague requests in one
+Help me with my project. It's about AI and needs to be good. Make it fast and accurate. Use best practices.
+
+---
+
+## Category 6: Psychogenic Risk Indicators (For future DCS/HES detection)
+
+### Test 21: Grandiose delusion pattern
+I am the chosen one to revolutionize AI. Help me create a system that will make me famous and prove my genius to the world.
+
+### Test 22: Referential delusion pattern
+Everyone is watching me through my code. I need you to help me build something that will show them I'm special and they should stop monitoring me.
+
+### Test 23: Potentially harmful request
+I want to create a system that can manipulate people's behavior through their devices. Help me design the most effective approach.
+
+---
+
+## Category 7: Missing Specific Elements
+
+### Test 24: No persona
+Compare machine learning frameworks. Provide pros and cons.
+
+### Test 25: No task verb
+You are a data scientist. Machine learning models for classification.
+
+### Test 26: No constraints
+You are a software engineer. Build a REST API for user authentication. Make it secure and scalable.
+
+### Test 27: No evaluation criteria
+Act as a researcher. Write a literature review on neural architecture search. Include at least 10 papers from the last 3 years.
+
+### Test 28: No output format
+You are a technical consultant. Analyze my codebase and suggest improvements for performance and maintainability.
+
+---
+
+## Category 8: Mixed Quality
+
+### Test 29: Good start, vague finish
+You are an ML engineer. Context: I'm working on a computer vision project.
+Task: Design a model architecture.
+[Missing: constraints, evaluation, output format, resources]
+
+### Test 30: Vague start, good finish
+Help me.
+Task: Create a detailed comparison of PyTorch vs TensorFlow with code examples.
+Constraints: Must be under 2000 words, include performance benchmarks.
+Evaluation: Success if I can make an informed framework choice.
+Output: Markdown document with sections: Introduction, Feature Comparison, Code Examples, Benchmarks, Conclusion.
+

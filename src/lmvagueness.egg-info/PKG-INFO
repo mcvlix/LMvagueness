@@ -1,0 +1,55 @@
+Metadata-Version: 2.4
+Name: lmvagueness
+Version: 0.1.0
+Summary: Pre-flight agent that stress-tests prompts before they are sent.
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0.0; extra == "dev"
+
+# LMVagueness Prompt Pre-Flight Agent
+
+Intercept prompts *before* they hit your LLM. The agent scores prompt-engineering fundamentals, quantifies vagueness, and offers resources or alternative framings so you can ship clear instructions every time.
+
+## Why it exists
+
+- Catch missing essentials (persona, task, context, formatting, constraints, evaluation criteria, tool references).
+- Quantify vagueness with heuristics for ambiguous language, placeholders, and under-specified briefs.
+- Surface quick fixes and curated resources (including the GPU Mode Learning Journey) so you can tighten the prompt in seconds.
+
+## Quick start
+
+```bash
+python -m prompt_agent.cli --prompt "Summarize the attached PDF"
+```
+
+Or read from a file/pipe:
+
+```bash
+python -m prompt_agent.cli --file prompt.txt
+cat prompt.txt | python -m prompt_agent.cli
+python -m prompt_agent.cli --prompt "..." --json  # machine-readable report
+```
+
+## Report anatomy
+
+- **Risk + coverage** – percentage of fundamentals satisfied and qualitative risk level.
+- **Fundamental breakdown** – evidence for each check plus auto-generated recommendations.
+- **Vagueness report** – 0-100 score, flagged terms, and penalty breakdown.
+- **Quick actions** – prioritized steps to fix gaps before sending the prompt.
+- **Resources & alternatives** – external guides plus personal roadmap files (`MASTER_ROADMAP.md`, etc.) when relevant.
+
+## Developing
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -e .[dev]
+pytest
+```
+
+## Roadmap ideas
+
+- Embed actual retrieval from the Learning Journey documents.
+- Integrate with chat UI or VS Code snippets to lint prompts inline.
+- Add historical tracking to see prompt quality trends over time.
+
