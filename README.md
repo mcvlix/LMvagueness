@@ -1,4 +1,4 @@
-# LMVagueness Prompt Pre-Flight Agent
+# LMVagueness: A Prompt Pre-Flight Agent
 
 Intercept prompts *before* they hit your LLM. The agent scores prompt-engineering fundamentals, quantifies vagueness, and offers resources or alternative framings so you can ship clear instructions every time.
 
@@ -43,4 +43,5 @@ pytest
 - Embed actual retrieval from the user's documents.
 - Integrate with chat UI, VS Code snippets, or as a browser extension to lint prompts inline.
 - Add historical tracking to see prompt quality trends over time.
-- Separate: Refer to primitives in "The Psychogenic Machine" and detect DCS,HES,SIS on the spot.
+- Separate: Refer to primitives in "The Psychogenic Machine" and detect DCS,HES,SIS on the spot, to deter effects of psychogenic AI.
+- https://arxiv.org/abs/2509.10970
